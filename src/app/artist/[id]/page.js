@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import prisma from '@/lib/prisma';
 import ArtworkCard from '@/components/ArtworkCard';
 import { MapPin, Palette } from 'lucide-react';
