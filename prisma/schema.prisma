@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ARTIST
+  INVESTOR
+  ADMIN
+}
+
+enum ArtworkStatus {
+  AVAILABLE
+  SOLD
+  HIDDEN
+}
+
+enum ReportStatus {
+  PENDING
+  RESOLVED
+}
+
+enum CartStatus {
+  ACTIVE
+  PURCHASED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  fullName      String    @map("full_name")
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  role          Role      @default(ARTIST)
+  isVerified    Boolean   @default(false) @map("is_verified")
+  image         String?
+  bio           String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  artistProfile ArtistProfile?
+  artworks      Artwork[]
+  cartItems     CartItem[]
+  favourites    Favourite[]
+  otps          Otp[]
+  reportsFiled  Report[]     @relation("ReportsFiled")
+  reportsAbout  Report[]     @relation("ReportsAbout")
+  resolvedReports Report[]   @relation("ResolvedBy")
+
+  @@map("users")
+}
+
+model ArtistProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique @map("user_id")
+  country     String?
+  artStyle    String?  @map("art_style")
+  socialLinks Json?    @map("social_links")
+  isFeatured  Boolean  @default(false) @map("is_featured")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("artist_profiles")
+}
+
+model Artwork {
+  id            String        @id @default(cuid())
+  artistId      String        @map("artist_id")
+  title         String
+  description   String?
+  imageUrl      String        @map("image_url")
+  imagePublicId String?       @map("image_public_id")
+  price         Float         @default(0)
+  category      String?
+  status        ArtworkStatus @default(AVAILABLE)
+  tags          String?
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  artist     User        @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  cartItems  CartItem[]
+  favourites Favourite[]
+  reports    Report[]
+
+  @@map("artworks")
+}
+
+model CartItem {
+  id        String     @id @default(cuid())
+  userId    String     @map("user_id")
+  artworkId String     @map("artwork_id")
+  quantity  Int        @default(1)
+  status    CartStatus @default(ACTIVE)
+  addedAt   DateTime   @default(now()) @map("added_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, artworkId, status])
+  @@map("cart_items")
+}
+
+model Favourite {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  artworkId String   @map("artwork_id")
+  notes     String?
+  savedAt   DateTime @default(now()) @map("saved_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork Artwork @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, artworkId])
+  @@map("favourites")
+}
+
+model Otp {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  code      String
+  expiresAt DateTime @map("expires_at")
+  isUsed    Boolean  @default(false) @map("is_used")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("otps")
+}
+
+model Report {
+  id             String       @id @default(cuid())
+  reporterId     String       @map("reporter_id")
+  artworkId      String?      @map("artwork_id")
+  reportedUserId String?      @map("reported_user_id")
+  reason         String
+  status         ReportStatus @default(PENDING)
+  resolvedById   String?      @map("resolved_by")
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  reporter     User     @relation("ReportsFiled", fields: [reporterId], references: [id], onDelete: Cascade)
+  artwork      Artwork? @relation(fields: [artworkId], references: [id], onDelete: SetNull)
+  reportedUser User?    @relation("ReportsAbout", fields: [reportedUserId], references: [id], onDelete: SetNull)
+  resolvedBy   User?    @relation("ResolvedBy", fields: [resolvedById], references: [id], onDelete: SetNull)
+
+  @@map("reports")
+}
