@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import toast from 'react-hot-toast';
-import { Mail } from 'lucide-react';
+import { Mail, Eye, EyeOff } from 'lucide-react';
 import BrandMark from '@/components/BrandMark';
 
 export default function LoginPage() {
@@ -19,6 +19,8 @@ export default function LoginPage() {
   const [resetEmail, setResetEmail] = useState('');
   const [resetOtp, setResetOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -117,7 +119,12 @@ export default function LoginPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-700 mb-1.5 block">New Password *</label>
-                  <input type="password" className="input-field" placeholder="At least 8 characters" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+                  <div className="relative">
+                    <input type={showNewPassword ? 'text' : 'password'} className="input-field !pr-10" placeholder="At least 8 characters" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
+                    <button type="button" onClick={() => setShowNewPassword(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                      {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
                 </div>
               </div>
               <button type="submit" className="btn-primary w-full mt-6" disabled={loading}>{loading ? 'Resetting...' : 'Reset Password'}</button>
@@ -147,7 +154,12 @@ export default function LoginPage() {
                     <label className="text-sm font-medium text-gray-700">Password *</label>
                     <button type="button" className="text-xs font-medium text-amber hover:underline" onClick={() => { setResetEmail(form.email); setForgotStep(1); }}>Forgot password?</button>
                   </div>
-                  <input type="password" className="input-field" placeholder="Enter password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
+                  <div className="relative">
+                    <input type={showPassword ? 'text' : 'password'} className="input-field !pr-10" placeholder="Enter password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
+                    <button type="button" onClick={() => setShowPassword(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                      {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -174,25 +186,54 @@ export default function LoginPage() {
         </div>
 
         {/* Visual Side */}
-        <div className="hidden md:flex flex-col justify-between bg-sand-50 p-10">
-          <div>
-            <span className="font-display text-6xl text-amber leading-none">"</span>
-            <p className="font-display text-lg leading-relaxed text-gray-800 mt-2 mb-5">
-              Seamless booking experience! The app makes finding and reserving rooms so easy. I loved the instant confirmation and personalized recommendations.
-            </p>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center text-xs font-semibold">AM</div>
-              <div><strong className="text-sm block">Alex Mitchell</strong><span className="text-xs text-gray-400">Amsterdam</span></div>
+        <div className="hidden md:flex items-center justify-center bg-forest-700 relative overflow-hidden">
+          {/* Background orbs */}
+          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/[0.04]" />
+          <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-amber/[0.07]" />
+
+          <div className="relative w-full h-full flex items-center justify-center p-10">
+            {/* Floating card 1 — top left */}
+            <div className="animate-float absolute top-14 left-8 w-36 h-48 rounded-2xl shadow-2xl -rotate-6 overflow-hidden bg-gradient-to-br from-amber/70 to-orange-400/50">
+              <div className="absolute inset-0" style={{ backgroundImage: 'repeating-linear-gradient(45deg,transparent,transparent 9px,rgba(255,255,255,0.08) 9px,rgba(255,255,255,0.08) 18px)' }} />
+              <div className="absolute bottom-4 left-3 right-3 space-y-1.5">
+                <div className="h-1.5 bg-white/30 rounded-full" />
+                <div className="h-1.5 bg-white/20 rounded-full w-2/3" />
+              </div>
             </div>
-            <span className="font-display text-6xl text-amber block text-right mt-2">"</span>
+
+            {/* Floating card 2 — top right */}
+            <div className="animate-float-alt absolute top-10 right-7 w-32 h-44 rounded-2xl shadow-xl rotate-6 border border-white/20 overflow-hidden bg-gradient-to-br from-white/15 to-white/5">
+              <div className="p-3">
+                <div className="w-full h-28 rounded-lg bg-white/10" />
+                <div className="mt-2.5 h-1.5 bg-white/25 rounded-full" />
+                <div className="mt-1.5 h-1.5 bg-white/15 rounded-full w-3/4" />
+              </div>
+            </div>
+
+            {/* Floating card 3 — bottom left */}
+            <div className="animate-float-slow absolute bottom-14 left-6 w-40 h-28 rounded-2xl shadow-xl -rotate-2 overflow-hidden bg-gradient-to-br from-forest-500/80 to-forest-300/50">
+              <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '12px 12px' }} />
+            </div>
+
+            {/* Floating card 4 — bottom right */}
+            <div className="animate-float-alt absolute bottom-20 right-5 w-28 h-36 rounded-2xl shadow-lg rotate-3 border border-white/15 bg-gradient-to-br from-amber/35 to-red-400/25" />
+
+            {/* Centre brand */}
+            <div className="relative z-10 text-center">
+              <div className="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-5 backdrop-blur-sm">
+                <BrandMark size={44} className="text-white" />
+              </div>
+              <h2 className="font-display text-2xl text-white mb-3">Imigisha Arts</h2>
+              <p className="text-white/55 text-sm leading-relaxed max-w-[190px] mx-auto">
+                A home for African women artists to share, connect & thrive
+              </p>
+              <div className="flex gap-2.5 justify-center mt-6">
+                {['bg-amber', 'bg-white/60', 'bg-forest-300', 'bg-orange-400/80', 'bg-white/25'].map((c, i) => (
+                  <div key={i} className={`w-3 h-3 rounded-full ${c}`} />
+                ))}
+              </div>
+            </div>
           </div>
-          <svg viewBox="0 0 400 250" fill="none" className="w-full opacity-40 mt-4">
-            <rect x="20" y="60" width="55" height="190" stroke="#2d5016" strokeWidth="1.2" rx="2"/>
-            <rect x="90" y="25" width="48" height="225" stroke="#2d5016" strokeWidth="1.2" rx="2"/>
-            <rect x="155" y="50" width="65" height="200" stroke="#d4831a" strokeWidth="1.2" fill="rgba(212,131,26,0.06)" rx="2"/>
-            <rect x="235" y="30" width="50" height="220" stroke="#2d5016" strokeWidth="1.2" rx="2"/>
-            <rect x="300" y="55" width="60" height="195" stroke="#2d5016" strokeWidth="1.2" rx="2"/>
-          </svg>
         </div>
       </div>
     </div>

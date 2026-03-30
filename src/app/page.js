@@ -47,20 +47,10 @@ export default async function Home() {
               <Link href="/explore" className="btn-primary !px-8 !py-4 !text-base">Explore Artworks</Link>
               <Link href="/register" className="btn-secondary !px-8 !py-4 !text-base">Join as Artist</Link>
             </div>
-            <div className="flex items-center gap-8 mt-14 animate-slide-up" style={{ animationDelay: '0.3s' }}>
-              {[
-                { num: '500+', label: 'Artists' },
-                { num: '2,000+', label: 'Artworks' },
-                { num: '15+', label: 'Countries' },
-              ].map((s, i) => (
-                <div key={s.label} className="flex items-center gap-8">
-                  {i > 0 && <div className="w-px h-9 bg-sand-200" />}
-                  <div>
-                    <span className="block font-display text-3xl text-gray-900">{s.num}</span>
-                    <span className="text-xs text-gray-400">{s.label}</span>
-                  </div>
-                </div>
-              ))}
+            <div className="mt-10 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+              <p className="text-sm text-gray-500 leading-relaxed max-w-sm border-l-2 border-forest-700/30 pl-4">
+                Built for African women artists — from emerging talent in Kigali to established creators across the continent. A space to showcase your work, connect with investors, and grow your art into a livelihood.
+              </p>
             </div>
           </div>
           <div className="flex-1 max-w-md relative h-[420px] hidden lg:block animate-slide-up" style={{ animationDelay: '0.15s' }}>
