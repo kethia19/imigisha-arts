@@ -48,11 +48,6 @@ export default async function Home() {
               <Link href="/explore" className="btn-primary !px-8 !py-4 !text-base">Explore Artworks</Link>
               <Link href="/register" className="btn-secondary !px-8 !py-4 !text-base">Join as Artist</Link>
             </div>
-            <div className="mt-10 animate-slide-up" style={{ animationDelay: '0.3s' }}>
-              <p className="text-sm text-gray-500 leading-relaxed max-w-sm border-l-2 border-forest-700/30 pl-4">
-                Built for African women artists — from emerging talent in Kigali to established creators across the continent. A space to showcase your work, connect with investors, and grow your art into a livelihood.
-              </p>
-            </div>
           </div>
           <div className="flex-1 max-w-md relative h-[420px] hidden lg:block animate-slide-up" style={{ animationDelay: '0.15s' }}>
             <div className="absolute top-0 left-0 w-48 h-64 rounded-2xl shadow-xl bg-gradient-to-br from-sand-400 to-forest-300 -rotate-6 hover:rotate-0 transition-transform duration-500" />
@@ -76,6 +71,39 @@ export default async function Home() {
                 <span className="text-sm font-semibold text-gray-800 font-body">{cat.name}</span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section className="py-24 bg-white">
+        <div className="page-container">
+          <div className="grid md:grid-cols-2 gap-16 items-center mb-20">
+            <div>
+              <span className="section-label">Who We Are</span>
+              <h2 className="text-4xl md:text-5xl mt-3 mb-6 leading-tight">
+                A Home for African<br /><em className="text-forest-700">Women Artists</em>
+              </h2>
+              <p className="text-gray-500 leading-relaxed mb-5">
+                Imigisha Arts was born from a simple belief — that the creative voices of African women deserve a dedicated stage. From painters in Lagos to textile artists in Nairobi and photographers in Kigali, our platform brings their work to a global audience.
+              </p>
+              <p className="text-gray-500 leading-relaxed">
+                We connect talented artists directly with investors and collectors who are passionate about authentic African creativity. Every artwork sold is a livelihood supported, a story shared, and a culture celebrated.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { label: 'For Artists', desc: 'Upload your work, set your price, and reach collectors worldwide — all in one place.' },
+                { label: 'For Investors', desc: 'Discover and invest in authentic African art with confidence and direct artist connections.' },
+                { label: 'Our Mission', desc: 'To make African women\'s creativity visible, valued, and financially sustainable.' },
+                { label: 'Our Community', desc: 'A growing network spanning 15+ countries, united by a love of African artistry.' },
+              ].map((item) => (
+                <div key={item.label} className="card p-6">
+                  <h4 className="font-semibold text-sm text-forest-700 mb-2">{item.label}</h4>
+                  <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
